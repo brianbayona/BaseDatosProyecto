@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error - AutoGest</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<% if (typeof usuario !== 'undefined' && usuario) { %>
+<div class="layout">
+<%- include('partials/sidebar') %>
+<main class="content">
+  <div class="page-header"><h1>Error</h1></div>
+  <div class="card">
+    <div class="card-body">
+      <div class="alert alert-error"><%= mensaje %></div>
+      <a href="/dashboard" class="btn btn-primary">Volver al Dashboard</a>
+    </div>
+  </div>
+</main>
+</div>
+<% } else { %>
+<div class="login-body" style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
+  <div class="login-card" style="max-width:500px;padding:40px;text-align:center;">
+    <h1 style="color:#db4437;margin-bottom:16px;">Error</h1>
+    <p style="margin-bottom:24px;"><%= mensaje %></p>
+    <a href="/login" class="btn btn-primary">Ir al Login</a>
+  </div>
+</div>
+<% } %>
+</body>
+</html>

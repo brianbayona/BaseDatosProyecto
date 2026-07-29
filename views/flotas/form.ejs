@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1><%= flota ? 'Editar Flota' : 'Nueva Flota' %></h1>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <% if (typeof error !== 'undefined' && error) { %><div class="alert alert-error"><%= error %></div><% } %>
+      <form method="POST" class="form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre de la Empresa</label>
+            <input type="text" name="nombre_empresa" class="form-input" required value="<%= flota ? flota.nombre_empresa : '' %>">
+          </div>
+          <div class="form-group">
+            <label>Representante</label>
+            <input type="text" name="representante" class="form-input" required value="<%= flota ? flota.representante : '' %>">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>País</label>
+            <input type="text" name="pais" class="form-input" required value="<%= flota ? flota.pais : '' %>">
+          </div>
+          <div class="form-group">
+            <label>Contacto Comercial</label>
+            <input type="text" name="contacto_comercial" class="form-input" value="<%= flota ? (flota.contacto_comercial || '') : '' %>">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha de Registro</label>
+            <input type="date" name="fecha_registro" class="form-input" required value="<%= flota ? new Date(flota.fecha_registro).toISOString().slice(0,10) : '' %>">
+          </div>
+          <% if (flota) { %>
+          <div class="form-group">
+            <label><input type="checkbox" name="activo" <%= flota.activo ? 'checked' : '' %>> Activo</label>
+          </div>
+          <% } %>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary"><%= flota ? 'Actualizar' : 'Guardar' %></button>
+          <a href="/flotas" class="btn">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

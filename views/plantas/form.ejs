@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1><%= planta ? 'Editar Planta' : 'Nueva Planta' %></h1>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <% if (typeof error !== 'undefined' && error) { %><div class="alert alert-error"><%= error %></div><% } %>
+      <form method="POST" class="form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre de la Planta</label>
+            <input type="text" name="nombre_planta" class="form-input" required value="<%= planta ? planta.nombre_planta : '' %>">
+          </div>
+          <div class="form-group">
+            <label>Ubicación</label>
+            <input type="text" name="ubicacion" class="form-input" required value="<%= planta ? planta.ubicacion : '' %>">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Capacidad Mensual</label>
+            <input type="number" name="capacidad_mensual" class="form-input" required value="<%= planta ? planta.capacidad_mensual : '' %>">
+          </div>
+          <div class="form-group">
+            <label>Responsable de Línea</label>
+            <input type="text" name="responsable_linea" class="form-input" value="<%= planta ? (planta.responsable_linea || '') : '' %>">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary"><%= planta ? 'Actualizar' : 'Guardar' %></button>
+          <a href="/plantas" class="btn">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

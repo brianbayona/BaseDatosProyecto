@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1>Mantenimiento</h1>
+    <a href="/mantenimiento/nuevo" class="btn btn-primary">+ Nuevo Mantenimiento</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <form method="GET" class="form-inline">
+        <select name="estado" class="form-input">
+          <option value="">Todos los estados</option>
+          <option value="Pendiente" <%= filtros.estado === 'Pendiente' ? 'selected' : '' %>>Pendiente</option>
+          <option value="En Proceso" <%= filtros.estado === 'En Proceso' ? 'selected' : '' %>>En Proceso</option>
+          <option value="Completado" <%= filtros.estado === 'Completado' ? 'selected' : '' %>>Completado</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a href="/mantenimiento" class="btn">Limpiar</a>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr><th>Vehículo</th><th>Tipo</th><th>Fecha Prog.</th><th>Costo</th><th>Estado</th><th>Técnico</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          <% registros.forEach(function(m) { %>
+          <tr class="<%= m.estado === 'Pendiente' && new Date(m.fecha_programada) < new Date() ? 'row-danger' : '' %>">
+            <td><%= m.modelo %> (<%= m.vin %>)</td>
+            <td><%= m.tipo_mantenimiento %></td>
+            <td><%= new Date(m.fecha_programada).toLocaleDateString() %></td>
+            <td>$<%= m.costo ? Number(m.costo).toFixed(2) : '-' %></td>
+            <td><span class="badge badge-<%= m.estado === 'Completado' ? 'success' : m.estado === 'En Proceso' ? 'info' : 'warning' %>"><%= m.estado %></span></td>
+            <td><%= m.nombre_completo %></td>
+            <td class="actions">
+              <a href="/mantenimiento/editar/<%= m.id_mantenimiento %>" class="btn btn-sm">Editar</a>
+              <a href="/mantenimiento/eliminar/<%= m.id_mantenimiento %>" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+            </td>
+          </tr>
+          <% }); %>
+          <% if (registros.length === 0) { %><tr><td colspan="7" class="text-center">No hay mantenimientos registrados</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

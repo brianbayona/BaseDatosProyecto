@@ -1,0 +1,83 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1><%= vehiculo ? 'Editar Vehículo' : 'Nuevo Vehículo' %></h1>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <% if (typeof error !== 'undefined' && error) { %><div class="alert alert-error"><%= error %></div><% } %>
+      <form method="POST" class="form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>VIN (17 caracteres)</label>
+            <input type="text" name="vin" class="form-input" required maxlength="17" value="<%= vehiculo ? vehiculo.vin : '' %>">
+          </div>
+          <div class="form-group">
+            <label>Modelo</label>
+            <input type="text" name="modelo" class="form-input" required value="<%= vehiculo ? vehiculo.modelo : '' %>">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fabricante</label>
+            <input type="text" name="fabricante" class="form-input" required value="<%= vehiculo ? vehiculo.fabricante : '' %>">
+          </div>
+          <div class="form-group">
+            <label>Año</label>
+            <input type="number" name="anio" class="form-input" required min="2020" max="2030" value="<%= vehiculo ? vehiculo.anio : '2026' %>">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Estado</label>
+            <select name="estado" class="form-input" required>
+              <option value="En Fabricación" <%= vehiculo && vehiculo.estado === 'En Fabricación' ? 'selected' : '' %>>En Fabricación</option>
+              <option value="Prueba" <%= vehiculo && vehiculo.estado === 'Prueba' ? 'selected' : '' %>>Prueba</option>
+              <option value="Listo para Operación" <%= vehiculo && vehiculo.estado === 'Listo para Operación' ? 'selected' : '' %>>Listo para Operación</option>
+              <option value="Mantenimiento" <%= vehiculo && vehiculo.estado === 'Mantenimiento' ? 'selected' : '' %>>Mantenimiento</option>
+              <option value="Inactivo" <%= vehiculo && vehiculo.estado === 'Inactivo' ? 'selected' : '' %>>Inactivo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nivel de Autonomía</label>
+            <select name="nivel_autonomia" class="form-input" required>
+              <% for (let i = 1; i <= 5; i++) { %>
+              <option value="<%= i %>" <%= vehiculo && vehiculo.nivel_autonomia === i ? 'selected' : '' %>>Nivel <%= i %></option>
+              <% } %>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Flota</label>
+            <select name="id_flota" class="form-input" required>
+              <% flotas.forEach(function(f) { %>
+              <option value="<%= f.id_flota %>" <%= vehiculo && vehiculo.id_flota === f.id_flota ? 'selected' : '' %>><%= f.nombre_empresa %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Planta de Producción</label>
+            <select name="id_planta" class="form-input" required>
+              <% plantas.forEach(function(p) { %>
+              <option value="<%= p.id_planta %>" <%= vehiculo && vehiculo.id_planta === p.id_planta ? 'selected' : '' %>><%= p.nombre_planta %></option>
+              <% }); %>
+            </select>
+          </div>
+        </div>
+        <% if (vehiculo) { %>
+        <div class="form-group">
+          <label>Kilometraje</label>
+          <input type="number" step="0.1" name="kilometraje" class="form-input" value="<%= vehiculo.kilometraje %>">
+        </div>
+        <% } %>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary"><%= vehiculo ? 'Actualizar' : 'Guardar' %></button>
+          <a href="/vehiculos" class="btn">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

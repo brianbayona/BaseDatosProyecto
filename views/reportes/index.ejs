@@ -1,0 +1,103 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1>Reportes</h1>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="form-inline">
+        <a href="/reportes/vehiculos-estado" class="btn btn-primary">Vehículos por Estado</a>
+        <a href="/reportes/pruebas-resultado" class="btn btn-primary">Pruebas por Resultado</a>
+        <a href="/reportes/flotas-vehiculos" class="btn btn-primary">Vehículos por Flota</a>
+        <a href="/reportes/mantenimientos-pendientes" class="btn btn-primary">Mantenimientos Pendientes</a>
+        <a href="/reportes/vehiculos-detalle" class="btn btn-primary">Detalle de Vehículos</a>
+      </div>
+    </div>
+  </div>
+
+  <% if (tipo === 'vehiculos-estado') { %>
+  <div class="card">
+    <div class="card-header"><h3>Vehículos por Estado</h3></div>
+    <div class="card-body">
+      <table class="table">
+        <thead><tr><th>Estado</th><th>Total</th></tr></thead>
+        <tbody>
+          <% datos.forEach(function(d) { %>
+          <tr><td><%= d.estado %></td><td><strong><%= d.total %></strong></td></tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <% } else if (tipo === 'pruebas-resultado') { %>
+  <div class="card">
+    <div class="card-header"><h3>Pruebas por Resultado</h3></div>
+    <div class="card-body">
+      <table class="table">
+        <thead><tr><th>Resultado</th><th>Total</th></tr></thead>
+        <tbody>
+          <% datos.forEach(function(d) { %>
+          <tr><td><%= d.resultado %></td><td><strong><%= d.total %></strong></td></tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <% } else if (tipo === 'flotas-vehiculos') { %>
+  <div class="card">
+    <div class="card-header"><h3>Vehículos por Flota</h3></div>
+    <div class="card-body">
+      <table class="table">
+        <thead><tr><th>Empresa</th><th>País</th><th>Total Vehículos</th></tr></thead>
+        <tbody>
+          <% datos.forEach(function(d) { %>
+          <tr><td><%= d.nombre_empresa %></td><td><%= d.pais %></td><td><strong><%= d.total_vehiculos %></strong></td></tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <% } else if (tipo === 'mantenimientos-pendientes') { %>
+  <div class="card">
+    <div class="card-header"><h3>Mantenimientos Pendientes</h3></div>
+    <div class="card-body">
+      <table class="table">
+        <thead><tr><th>VIN</th><th>Modelo</th><th>Tipo</th><th>Fecha</th><th>Costo</th></tr></thead>
+        <tbody>
+          <% datos.forEach(function(d) { %>
+          <tr>
+            <td><%= d.vin %></td><td><%= d.modelo %></td><td><%= d.tipo_mantenimiento %></td>
+            <td><%= new Date(d.fecha_programada).toLocaleDateString() %></td>
+            <td>$<%= d.costo ? Number(d.costo).toFixed(2) : '-' %></td>
+          </tr>
+          <% }); %>
+          <% if (datos.length === 0) { %><tr><td colspan="5" class="text-center">No hay mantenimientos pendientes</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <% } else if (tipo === 'vehiculos-detalle') { %>
+  <div class="card">
+    <div class="card-header"><h3>Detalle Completo de Vehículos</h3></div>
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr><th>VIN</th><th>Modelo</th><th>Fabricante</th><th>Año</th><th>Estado</th><th>Km</th><th>Autonomía</th><th>Flota</th><th>Planta</th></tr>
+        </thead>
+        <tbody>
+          <% datos.forEach(function(d) { %>
+          <tr>
+            <td><%= d.vin %></td><td><%= d.modelo %></td><td><%= d.fabricante %></td><td><%= d.anio %></td>
+            <td><span class="badge badge-<%= d.estado === 'Listo para Operación' ? 'success' : d.estado === 'Mantenimiento' ? 'danger' : 'warning' %>"><%= d.estado %></span></td>
+            <td><%= d.kilometraje %></td><td>Nivel <%= d.nivel_autonomia %></td><td><%= d.nombre_empresa %></td><td><%= d.nombre_planta %></td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <% } %>
+</main>
+<%- include('../partials/footer') %>

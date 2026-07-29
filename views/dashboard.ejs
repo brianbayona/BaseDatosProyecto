@@ -1,0 +1,105 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Bienvenido, <%= usuario.nombre_completo %></p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-value"><%= totalVeh %></div>
+      <div class="kpi-label">Total Vehículos</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-value"><%= totalPruebas %></div>
+      <div class="kpi-label">Total Pruebas</div>
+    </div>
+    <div class="kpi-card warning">
+      <div class="kpi-value"><%= pendientes %></div>
+      <div class="kpi-label">Mantenimientos Pendientes</div>
+    </div>
+    <% vehEstado.forEach(function(v) { %>
+      <div class="kpi-card">
+        <div class="kpi-value"><%= v.total %></div>
+        <div class="kpi-label"><%= v.estado %></div>
+      </div>
+    <% }); %>
+  </div>
+
+  <div class="grid-2col">
+    <div class="card">
+      <div class="card-header">
+        <h3>Últimas Pruebas</h3>
+        <a href="/pruebas" class="btn btn-sm">Ver todas</a>
+      </div>
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr><th>Vehículo</th><th>Tipo</th><th>Resultado</th><th>Fecha</th></tr>
+          </thead>
+          <tbody>
+            <% ultPruebas.forEach(function(p) { %>
+            <tr>
+              <td><%= p.modelo %> (<%= p.vin %>)</td>
+              <td><%= p.tipo %></td>
+              <td><span class="badge badge-<%= p.resultado === 'Aprobado' ? 'success' : p.resultado === 'Rechazado' ? 'danger' : 'warning' %>"><%= p.resultado %></span></td>
+              <td><%= new Date(p.fecha).toLocaleDateString() %></td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Alertas de Mantenimiento</h3>
+        <a href="/mantenimiento" class="btn btn-sm">Ver todas</a>
+      </div>
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr><th>Vehículo</th><th>Tipo</th><th>Fecha</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            <% alertasMant.forEach(function(m) { %>
+            <tr>
+              <td><%= m.modelo %> (<%= m.vin %>)</td>
+              <td><%= m.tipo_mantenimiento %></td>
+              <td><%= new Date(m.fecha_programada).toLocaleDateString() %></td>
+              <td><span class="badge badge-warning"><%= m.estado %></span></td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>Última Telemetría</h3>
+      <a href="/telemetria" class="btn btn-sm">Ver más</a>
+    </div>
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr><th>Vehículo</th><th>Velocidad</th><th>Batería</th><th>Conexión</th><th>Fecha</th></tr>
+        </thead>
+        <tbody>
+          <% ultTelemetria.forEach(function(t) { %>
+          <tr>
+            <td><%= t.modelo %> (<%= t.vin %>)</td>
+            <td><%= t.velocidad %> km/h</td>
+            <td><%= t.nivel_bateria %>%</td>
+            <td><span class="badge badge-<%= t.estado_conexion === 'Conectado' ? 'success' : 'warning' %>"><%= t.estado_conexion %></span></td>
+            <td><%= new Date(t.fecha_hora).toLocaleString() %></td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

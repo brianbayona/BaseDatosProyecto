@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1>Telemetría</h1>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <form method="GET" class="form-inline">
+        <select name="id_vehiculo" class="form-input">
+          <option value="">Todos los vehículos</option>
+          <% vehiculos.forEach(function(v) { %>
+          <option value="<%= v.id_vehiculo %>" <%= parseInt(filtros.id_vehiculo) === v.id_vehiculo ? 'selected' : '' %>><%= v.modelo %> - <%= v.vin %></option>
+          <% }); %>
+        </select>
+        <input type="datetime-local" name="fecha_desde" class="form-input" value="<%= filtros.fecha_desde || '' %>" placeholder="Desde">
+        <input type="datetime-local" name="fecha_hasta" class="form-input" value="<%= filtros.fecha_hasta || '' %>" placeholder="Hasta">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a href="/telemetria" class="btn">Limpiar</a>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr><th>Vehículo</th><th>Velocidad</th><th>Latitud</th><th>Longitud</th><th>Batería</th><th>Conexión</th><th>Fecha/Hora</th></tr>
+        </thead>
+        <tbody>
+          <% registros.forEach(function(t) { %>
+          <tr>
+            <td><%= t.modelo %> (<%= t.vin %>)</td>
+            <td><%= t.velocidad %> km/h</td>
+            <td><%= t.latitud %></td>
+            <td><%= t.longitud %></td>
+            <td><%= t.nivel_bateria %>%</td>
+            <td><span class="badge badge-<%= t.estado_conexion === 'Conectado' ? 'success' : t.estado_conexion === 'Desconectado' ? 'danger' : 'warning' %>"><%= t.estado_conexion %></span></td>
+            <td><%= new Date(t.fecha_hora).toLocaleString() %></td>
+          </tr>
+          <% }); %>
+          <% if (registros.length === 0) { %><tr><td colspan="7" class="text-center">No hay registros de telemetría</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1><%= mantenimiento ? 'Editar Mantenimiento' : 'Nuevo Mantenimiento' %></h1>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <% if (typeof error !== 'undefined' && error) { %><div class="alert alert-error"><%= error %></div><% } %>
+      <form method="POST" class="form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Vehículo</label>
+            <select name="id_vehiculo" class="form-input" required>
+              <% vehiculos.forEach(function(v) { %>
+              <option value="<%= v.id_vehiculo %>" <%= mantenimiento && mantenimiento.id_vehiculo === v.id_vehiculo ? 'selected' : '' %>><%= v.modelo %> - <%= v.vin %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Fecha Programada</label>
+            <input type="date" name="fecha_programada" class="form-input" required value="<%= mantenimiento ? new Date(mantenimiento.fecha_programada).toISOString().slice(0,10) : '' %>">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo de Mantenimiento</label>
+            <select name="tipo_mantenimiento" class="form-input" required>
+              <option value="Preventivo" <%= mantenimiento && mantenimiento.tipo_mantenimiento === 'Preventivo' ? 'selected' : '' %>>Preventivo</option>
+              <option value="Correctivo" <%= mantenimiento && mantenimiento.tipo_mantenimiento === 'Correctivo' ? 'selected' : '' %>>Correctivo</option>
+              <option value="Actualización Firmware" <%= mantenimiento && mantenimiento.tipo_mantenimiento === 'Actualización Firmware' ? 'selected' : '' %>>Actualización Firmware</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Estado</label>
+            <select name="estado" class="form-input">
+              <option value="Pendiente" <%= mantenimiento && mantenimiento.estado === 'Pendiente' ? 'selected' : '' %>>Pendiente</option>
+              <option value="En Proceso" <%= mantenimiento && mantenimiento.estado === 'En Proceso' ? 'selected' : '' %>>En Proceso</option>
+              <option value="Completado" <%= mantenimiento && mantenimiento.estado === 'Completado' ? 'selected' : '' %>>Completado</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea name="descripcion" class="form-input" rows="3"><%= mantenimiento ? (mantenimiento.descripcion || '') : '' %></textarea>
+        </div>
+        <div class="form-group">
+          <label>Costo ($)</label>
+          <input type="number" step="0.01" name="costo" class="form-input" value="<%= mantenimiento ? mantenimiento.costo : '' %>">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary"><%= mantenimiento ? 'Actualizar' : 'Guardar' %></button>
+          <a href="/mantenimiento" class="btn">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

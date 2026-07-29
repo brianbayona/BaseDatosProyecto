@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1>Flotas</h1>
+    <a href="/flotas/nueva" class="btn btn-primary">+ Nueva Flota</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr><th>Empresa</th><th>Representante</th><th>País</th><th>Contacto</th><th>Registro</th><th>Vehículos</th><th>Activo</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          <% flotas.forEach(function(f) { %>
+          <tr>
+            <td><%= f.nombre_empresa %></td>
+            <td><%= f.representante %></td>
+            <td><%= f.pais %></td>
+            <td><%= f.contacto_comercial || '-' %></td>
+            <td><%= new Date(f.fecha_registro).toLocaleDateString() %></td>
+            <td><span class="badge badge-info"><%= f.total_vehiculos %></span></td>
+            <td><span class="badge badge-<%= f.activo ? 'success' : 'danger' %>"><%= f.activo ? 'Sí' : 'No' %></span></td>
+            <td class="actions">
+              <a href="/flotas/editar/<%= f.id_flota %>" class="btn btn-sm">Editar</a>
+              <a href="/flotas/eliminar/<%= f.id_flota %>" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+            </td>
+          </tr>
+          <% }); %>
+          <% if (flotas.length === 0) { %><tr><td colspan="8" class="text-center">No hay flotas registradas</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

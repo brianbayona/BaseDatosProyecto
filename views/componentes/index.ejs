@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1>Componentes</h1>
+    <a href="/componentes/nuevo" class="btn btn-primary">+ Nuevo Componente</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <form method="GET" class="form-inline">
+        <select name="id_vehiculo" class="form-input">
+          <option value="">Todos los vehículos</option>
+          <% vehiculos.forEach(function(v) { %>
+          <option value="<%= v.id_vehiculo %>" <%= parseInt(filtros.id_vehiculo) === v.id_vehiculo ? 'selected' : '' %>><%= v.modelo %> - <%= v.vin %></option>
+          <% }); %>
+        </select>
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a href="/componentes" class="btn">Limpiar</a>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr><th>Nombre</th><th>Tipo</th><th>Serie</th><th>Proveedor</th><th>Estado</th><th>Vehículo</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          <% componentes.forEach(function(c) { %>
+          <tr>
+            <td><%= c.nombre %></td>
+            <td><%= c.tipo %></td>
+            <td><%= c.num_serie %></td>
+            <td><%= c.proveedor %></td>
+            <td><span class="badge badge-<%= c.estado === 'Operativo' ? 'success' : c.estado === 'Falla' ? 'danger' : 'warning' %>"><%= c.estado %></span></td>
+            <td><%= c.modelo %> (<%= c.vin %>)</td>
+            <td class="actions">
+              <a href="/componentes/editar/<%= c.id_componente %>" class="btn btn-sm">Editar</a>
+              <a href="/componentes/eliminar/<%= c.id_componente %>" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+            </td>
+          </tr>
+          <% }); %>
+          <% if (componentes.length === 0) { %><tr><td colspan="7" class="text-center">No hay componentes registrados</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

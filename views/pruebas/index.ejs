@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1>Pruebas</h1>
+    <a href="/pruebas/nueva" class="btn btn-primary">+ Nueva Prueba</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <form method="GET" class="form-inline">
+        <select name="tipo" class="form-input">
+          <option value="">Todos los tipos</option>
+          <option value="Estática" <%= filtros.tipo === 'Estática' ? 'selected' : '' %>>Estática</option>
+          <option value="Dinámica" <%= filtros.tipo === 'Dinámica' ? 'selected' : '' %>>Dinámica</option>
+          <option value="IA-Autónoma" <%= filtros.tipo === 'IA-Autónoma' ? 'selected' : '' %>>IA-Autónoma</option>
+          <option value="Calibración Sensores" <%= filtros.tipo === 'Calibración Sensores' ? 'selected' : '' %>>Calibración Sensores</option>
+        </select>
+        <select name="resultado" class="form-input">
+          <option value="">Todos los resultados</option>
+          <option value="Aprobado" <%= filtros.resultado === 'Aprobado' ? 'selected' : '' %>>Aprobado</option>
+          <option value="Rechazado" <%= filtros.resultado === 'Rechazado' ? 'selected' : '' %>>Rechazado</option>
+          <option value="Parcial" <%= filtros.resultado === 'Parcial' ? 'selected' : '' %>>Parcial</option>
+          <option value="Aprobado con Observaciones" <%= filtros.resultado === 'Aprobado con Observaciones' ? 'selected' : '' %>>Aprobado con Obs.</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a href="/pruebas" class="btn">Limpiar</a>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr><th>Vehículo</th><th>Tipo</th><th>Resultado</th><th>Certificado</th><th>Técnico</th><th>Fecha</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          <% pruebas.forEach(function(p) { %>
+          <tr>
+            <td><%= p.modelo %> (<%= p.vin %>)</td>
+            <td><%= p.tipo %></td>
+            <td><span class="badge badge-<%= p.resultado === 'Aprobado' ? 'success' : p.resultado === 'Rechazado' ? 'danger' : 'warning' %>"><%= p.resultado %></span></td>
+            <td><%= p.id_certificado || '-' %></td>
+            <td><%= p.nombre_completo %></td>
+            <td><%= new Date(p.fecha).toLocaleDateString() %></td>
+            <td class="actions">
+              <a href="/pruebas/editar/<%= p.id_prueba %>" class="btn btn-sm">Editar</a>
+              <a href="/pruebas/eliminar/<%= p.id_prueba %>" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar esta prueba?')">Eliminar</a>
+            </td>
+          </tr>
+          <% }); %>
+          <% if (pruebas.length === 0) { %><tr><td colspan="7" class="text-center">No hay pruebas registradas</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1>Plantas de Producción</h1>
+    <a href="/plantas/nueva" class="btn btn-primary">+ Nueva Planta</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr><th>Nombre</th><th>Ubicación</th><th>Capacidad Mensual</th><th>Responsable</th><th>Vehículos</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          <% plantas.forEach(function(p) { %>
+          <tr>
+            <td><%= p.nombre_planta %></td>
+            <td><%= p.ubicacion %></td>
+            <td><%= p.capacidad_mensual %> uds</td>
+            <td><%= p.responsable_linea || '-' %></td>
+            <td><span class="badge badge-info"><%= p.total_vehiculos %></span></td>
+            <td class="actions">
+              <a href="/plantas/editar/<%= p.id_planta %>" class="btn btn-sm">Editar</a>
+              <a href="/plantas/eliminar/<%= p.id_planta %>" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+            </td>
+          </tr>
+          <% }); %>
+          <% if (plantas.length === 0) { %><tr><td colspan="6" class="text-center">No hay plantas registradas</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

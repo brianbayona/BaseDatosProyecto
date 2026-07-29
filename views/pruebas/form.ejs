@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+<main class="content">
+  <div class="page-header">
+    <h1><%= prueba ? 'Editar Prueba' : 'Nueva Prueba' %></h1>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <% if (typeof error !== 'undefined' && error) { %><div class="alert alert-error"><%= error %></div><% } %>
+      <form method="POST" class="form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Vehículo</label>
+            <select name="id_vehiculo" class="form-input" required>
+              <% vehiculos.forEach(function(v) { %>
+              <option value="<%= v.id_vehiculo %>" <%= prueba && prueba.id_vehiculo === v.id_vehiculo ? 'selected' : '' %>><%= v.modelo %> - <%= v.vin %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Fecha y Hora</label>
+            <input type="datetime-local" name="fecha" class="form-input" required value="<%= prueba ? new Date(prueba.fecha).toISOString().slice(0,16) : '' %>">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo de Prueba</label>
+            <select name="tipo" class="form-input" required>
+              <option value="Estática" <%= prueba && prueba.tipo === 'Estática' ? 'selected' : '' %>>Estática</option>
+              <option value="Dinámica" <%= prueba && prueba.tipo === 'Dinámica' ? 'selected' : '' %>>Dinámica</option>
+              <option value="IA-Autónoma" <%= prueba && prueba.tipo === 'IA-Autónoma' ? 'selected' : '' %>>IA-Autónoma</option>
+              <option value="Calibración Sensores" <%= prueba && prueba.tipo === 'Calibración Sensores' ? 'selected' : '' %>>Calibración Sensores</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Resultado</label>
+            <select name="resultado" class="form-input" required>
+              <option value="Aprobado" <%= prueba && prueba.resultado === 'Aprobado' ? 'selected' : '' %>>Aprobado</option>
+              <option value="Rechazado" <%= prueba && prueba.resultado === 'Rechazado' ? 'selected' : '' %>>Rechazado</option>
+              <option value="Parcial" <%= prueba && prueba.resultado === 'Parcial' ? 'selected' : '' %>>Parcial</option>
+              <option value="Aprobado con Observaciones" <%= prueba && prueba.resultado === 'Aprobado con Observaciones' ? 'selected' : '' %>>Aprobado con Observaciones</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ID Certificado (opcional)</label>
+            <input type="text" name="id_certificado" class="form-input" placeholder="CERT-2026-XXX" value="<%= prueba ? (prueba.id_certificado || '') : '' %>">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Observaciones</label>
+          <textarea name="observaciones" class="form-input" rows="3"><%= prueba ? (prueba.observaciones || '') : '' %></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary"><%= prueba ? 'Actualizar' : 'Guardar' %></button>
+          <a href="/pruebas" class="btn">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>
