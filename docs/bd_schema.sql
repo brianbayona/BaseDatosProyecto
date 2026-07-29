@@ -1,4 +1,6 @@
 -- Creación de la Base de Datos
+-- IMPORTANTE: Después de importar este schema, ejecutar: node seed.js
+-- para generar los password_hash en formato bcrypt que la app requiere.
 DROP DATABASE IF EXISTS db_sistema_autos_autonomos;
 CREATE DATABASE db_sistema_autos_autonomos CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE db_sistema_autos_autonomos;
@@ -36,16 +38,16 @@ CREATE TABLE usuario (
 );
 
 INSERT INTO usuario (nombre_completo, email, password_hash, id_rol, estado) VALUES
-('Carlos Mendoza', 'carlos.mendoza@autonomous.com', 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', 1, 'Activo'),
-('Laura Gomez', 'laura.gomez@factory.com', 'b5b08d4a123e4293f77341235b2e947a123f81e7d23a41b2c3d4e5f678901234', 2, 'Activo'),
-('Andres Parra', 'andres.parra@tests.com', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 3, 'Activo'),
-('Sofia Ramirez', 'sofia.ramirez@fleettrans.com', 'cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ceata', 4, 'Activo'),
-('Miguel Torres', 'miguel.torres@transito.gov.co', '4e5f678901234a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7', 5, 'Activo'),
-('Diana Rojas', 'diana.rojas@clientmail.com', '98e86f7f7a27ae3a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e99', 6, 'Activo'),
-('Jorge Cardenas', 'jorge.cardenas@support.com', 'd3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b856', 7, 'Activo'),
-('Valeria Ruiz', 'valeria.ruiz@quality.com', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b857', 8, 'Activo'),
-('Esteban Morales', 'esteban.morales@logistics.com', 'f3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b858', 9, 'Activo'),
-('Camila Ospina', 'camila.ospina@analytics.com', 'a3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b859', 10, 'Activo');
+('Carlos Mendoza', 'carlos.mendoza@autonomous.com', '', 1, 'Activo'),
+('Laura Gomez', 'laura.gomez@factory.com', '', 2, 'Activo'),
+('Andres Parra', 'andres.parra@tests.com', '', 3, 'Activo'),
+('Sofia Ramirez', 'sofia.ramirez@fleettrans.com', '', 4, 'Activo'),
+('Miguel Torres', 'miguel.torres@transito.gov.co', '', 5, 'Activo'),
+('Diana Rojas', 'diana.rojas@clientmail.com', '', 6, 'Activo'),
+('Jorge Cardenas', 'jorge.cardenas@support.com', '', 7, 'Activo'),
+('Valeria Ruiz', 'valeria.ruiz@quality.com', '', 8, 'Activo'),
+('Esteban Morales', 'esteban.morales@logistics.com', '', 9, 'Activo'),
+('Camila Ospina', 'camila.ospina@analytics.com', '', 10, 'Activo');
 
 -- 3. Tabla: flota (Empresas de transporte)
 CREATE TABLE flota (
