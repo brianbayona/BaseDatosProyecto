@@ -79,7 +79,11 @@ app.use((req, res) => {
   res.status(404).render('error', { mensaje: 'Página no encontrada', usuario: req.session.usuario || null });
 });
 
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://127.0.0.1:${PORT}`);
+const PORT = process.env.PORT || 3000;
+const HOST = '0.0.0.0';
+app.listen(PORT, HOST, () => {
+  console.log(`Servidor corriendo en:`);
+  console.log(`  Local:    http://127.0.0.1:${PORT}`);
+  console.log(`  Red:      http://0.0.0.0:${PORT}`);
+  console.log(`  Accesible desde cualquier dispositivo en la misma red`);
 });
